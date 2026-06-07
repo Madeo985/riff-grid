@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Riff Grid — Guitar Rhythm Sketchpad</title>
+  <meta name="description" content="A nerdy-but-simple riff writing grid for guitarists. Build chugs, pick strokes and odd-meter loops." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#090912" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">for guitar nerds / for dummies</p>
+        <h1>Riff Grid</h1>
+        <p class="tagline">Scrivi riff ragionando in <b>chug, plettrate e pause</b>. Il 4/4 resta sotto, tu costruisci sopra.</p>
+      </div>
+      <div class="logo-card" aria-label="Riff Grid logo">
+        <span>RG</span>
+      </div>
+    </header>
+
+    <section class="panel quickstart">
+      <div>
+        <h2>Come si usa</h2>
+        <p><b>Tap</b> sulle caselle: pausa → chug → colpo forte → ghost → upstroke. Premi Play e senti il loop.</p>
+      </div>
+      <button id="audioBtn" class="primary">Attiva audio</button>
+    </section>
+
+    <section class="controls panel">
+      <label>Tempo
+        <div class="row">
+          <input id="bpm" type="number" min="30" max="260" value="120" />
+          <button id="tapBtn">Tap tempo</button>
+        </div>
+      </label>
+
+      <label>Tempo musicale
+        <div class="time-row">
+          <input id="num" type="number" min="1" max="32" value="4" />
+          <span>/</span>
+          <input id="den" type="number" min="1" max="32" value="4" />
+        </div>
+      </label>
+
+      <label>Suddivisione
+        <select id="subdivision">
+          <option value="4">quarti</option>
+          <option value="8">ottavi</option>
+          <option value="16" selected>sedicesimi</option>
+          <option value="32">trentaduesimi</option>
+        </select>
+      </label>
+
+      <label>Steps loop
+        <input id="steps" type="number" min="1" max="128" value="16" />
+      </label>
+    </section>
+
+    <section class="panel transport">
+      <button id="playBtn" class="primary big">Play</button>
+      <button id="stepBtn">Step ▶</button>
+      <button id="resetBtn">Reset</button>
+      <button id="clearBtn">Clear</button>
+    </section>
+
+    <section class="panel preset-panel">
+      <h2>Preset veloci</h2>
+      <div class="presets">
+        <button data-preset="straight">Straight chug</button>
+        <button data-preset="332">3+3+2</button>
+        <button data-preset="621">6+2+1</button>
+        <button data-preset="mesh">Mesh vibe</button>
+        <button data-preset="morse">Morse-ish</button>
+      </div>
+    </section>
+
+    <section class="grid-wrap panel">
+      <div class="grid-head">
+        <div>
+          <h2>Riff grid</h2>
+          <p id="gridInfo">4/4 · 16 sedicesimi</p>
+        </div>
+        <div class="legend">
+          <span><b class="pill rest">-</b> pausa</span>
+          <span><b class="pill chug">x</b> chug</span>
+          <span><b class="pill accent">X</b> forte</span>
+          <span><b class="pill ghost">g</b> ghost</span>
+          <span><b class="pill up">U</b> up</span>
+        </div>
+      </div>
+      <div id="beatLabels" class="beat-labels"></div>
+      <div id="riffGrid" class="riff-grid" role="grid" aria-label="Riff grid"></div>
+      <div id="readout" class="readout"></div>
+    </section>
+
+    <section class="panel visual-section">
+      <div>
+        <h2>Orbit view</h2>
+        <p>Il cerchio esterno è il tempo. I punti sono i tuoi colpi di chitarra.</p>
+      </div>
+      <canvas id="orbit" width="760" height="360"></canvas>
+    </section>
+
+    <section class="panel export-panel">
+      <h2>Riff text</h2>
+      <textarea id="patternText" rows="3" spellcheck="false"></textarea>
+      <div class="export-actions">
+        <button id="applyTextBtn">Applica testo</button>
+        <button id="copyBtn">Copia riff</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
